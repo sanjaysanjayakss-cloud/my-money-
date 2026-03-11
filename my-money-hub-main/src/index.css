@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 220 25% 10%;
+
+    --muted: 220 14% 95%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 160 84% 39%;
+
+    --radius: 0.75rem;
+
+    --income: 160 84% 39%;
+    --expense: 0 72% 51%;
+    --warning: 38 92% 50%;
+    --info: 217 91% 60%;
+
+    --sidebar-bg: 220 25% 10%;
+    --sidebar-fg: 220 14% 80%;
+    --sidebar-active: 160 84% 39%;
+    --sidebar-hover: 220 20% 16%;
+
+    --chart-1: 160 84% 39%;
+    --chart-2: 217 91% 60%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --chart-6: 190 80% 45%;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 220 14% 80%;
+    --sidebar-primary: 160 84% 39%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 16%;
+    --sidebar-accent-foreground: 220 14% 90%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 160 84% 39%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .stat-card {
+    @apply bg-card rounded-xl border p-6 shadow-sm transition-all duration-200 hover:shadow-md;
+  }
+
+  .stat-card-income {
+    @apply stat-card border-l-4;
+    border-left-color: hsl(var(--income));
+  }
+
+  .stat-card-expense {
+    @apply stat-card border-l-4;
+    border-left-color: hsl(var(--expense));
+  }
+
+  .stat-card-balance {
+    @apply stat-card border-l-4;
+    border-left-color: hsl(var(--info));
+  }
+
+  .stat-card-budget {
+    @apply stat-card border-l-4;
+    border-left-color: hsl(var(--warning));
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm rounded-xl border shadow-sm;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-150;
+    color: hsl(var(--sidebar-fg));
+  }
+
+  .sidebar-link:hover {
+    background: hsl(var(--sidebar-hover));
+  }
+
+  .sidebar-link-active {
+    background: hsl(var(--sidebar-active) / 0.15);
+    color: hsl(var(--sidebar-active));
+  }
+
+  .page-container {
+    @apply flex-1 p-6 lg:p-8 overflow-auto;
+  }
+
+  .page-header {
+    @apply mb-8;
+  }
+
+  .page-title {
+    @apply text-2xl lg:text-3xl font-bold tracking-tight;
+    font-family: var(--font-display);
+  }
+
+  .page-subtitle {
+    @apply text-muted-foreground mt-1;
+  }
+
+  .data-table {
+    @apply w-full bg-card rounded-xl border overflow-hidden;
+  }
+
+  .auth-container {
+    @apply min-h-screen flex items-center justify-center p-4;
+    background: linear-gradient(135deg, hsl(220 25% 10%) 0%, hsl(220 30% 18%) 50%, hsl(160 40% 15%) 100%);
+  }
+
+  .auth-card {
+    @apply bg-card rounded-2xl shadow-2xl p-8 w-full max-w-md border;
+  }
+}
